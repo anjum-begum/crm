@@ -12,7 +12,7 @@ export default function Login(){
     e.preventDefault();
     setError(''); // Clear previous errors
     try{
-      const r = await axios.post("/api/auth/login", { email, password });
+      const r = await axios.post("http://localhost:4000/api/auth/login", { email, password });
       localStorage.setItem('token', r.data.token);
       navigate('/'); // Navigate to dashboard without a page reload
     }catch(e){

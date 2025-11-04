@@ -30,3 +30,12 @@ app.use('/api/admin', admin);
 
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, ()=>console.log('Server running on port', PORT));
+
+app.get('/test-db', async (req, res) => {
+  try {
+    const [rows] = await db.query('SELECT NOW() AS time');
+    res.json({ message: '✅ DB connected and working!', time: rows[0].time });
+  } catch (err) {
+    res.status(500).json({ error: '❌ DB connection failed', details: err.message });
+  }
+});
